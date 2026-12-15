@@ -1,0 +1,19 @@
+\begin{table}[t!]
+    \caption{Data dictionary describing the metadata and structure of the dataset.}
+    \centering
+    \resizebox{0.9\linewidth}{!}{%
+    \begin{tabular}{|p{2cm}|p{5cm}|}
+    \toprule
+         \texttt{unique\_id} & An unique identification number for each outbreak \\
+         \texttt{disease} & Type of disease (COVID-19, influenza, Smallpox, etc.)\\
+         \texttt{location} & Name of the location (US states, countries, etc.) \\
+         \texttt{event} & Type of burden indicator (cases, hospitalizations, etc.) \\
+         \texttt{start\_date} & Start date of the outbreak (end-of-week Saturday date) \\
+         \texttt{end\_date} & End date of the outbreak (end-of-week Saturday date) \\
+         \texttt{duration} & Duration of the outbreak (in weeks) \\
+         $[0-59]$ & Values observed for the particular outbreak for given week (counts, \%)\\  
+         \bottomrule
+    \end{tabular}
+    \label{tab:data_dict}
+    }
+\end{table}
