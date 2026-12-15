@@ -1,10 +1,10 @@
 """Global and spatio-temporal tracks.
 
-    python -m respiratory.baselines.run_global tune  --models MLP NHITS TFT [--trials 15]
+    python -m respiratory.baselines.run_global tune  --models NHITS MLP TFT [--trials 10 10 6]
     python -m respiratory.baselines.run_global run   --models MLP NHITS TFT --splits temporal random xpath-RSV ...
     python -m respiratory.baselines.run_global spatial --models NHITS TFT
 
-Hyperparameters are tuned once per model with Optuna (TPE) on the 2023-24 validation sample, training on
+Hyperparameters are tuned once per model with Optuna (TPE, TRIALS trials, study kept in output/tuning/optuna.db) on the 2023-24 validation sample, training on
 the temporal training seasons, and reused for every split. Final models are trained with SEEDS seeds; the
 forecast of each seed is scored, and the median of the seeds' quantiles is saved as the model's forecast.
 """
@@ -23,6 +23,7 @@ from .tasks import histories, make_tasks
 from .validation import Objective, val_sample
 
 SEEDS = (1, 2, 3)
+TRIALS = {"MLP": 10, "NHITS": 10, "TFT": 6}   # Optuna budget per model (CPU only)
 MAX_STEPS = 1000
 TUNED = OUT / "tuning"
 
@@ -33,6 +34,8 @@ def _train_dict(outbreaks, uids):
 
 def tune(models, trials):
     import optuna
+    import torch
+    torch.set_num_threads(4)
     optuna.logging.set_verbosity(optuna.logging.WARNING)
     meta = load_meta()
     scored = scored_sample(meta)
@@ -48,9 +51,11 @@ def tune(models, trials):
                      batch_size=trial.suggest_categorical("batch_size", [16, 32, 64]), max_steps=MAX_STEPS)
             nf = gm.fit(name, p, train, seed=0)
             return obj(gm.predict(nf, obj.hist))
-        study = optuna.create_study(direction="minimize", sampler=optuna.samplers.TPESampler(seed=0))
+        study = optuna.create_study(direction="minimize", sampler=optuna.samplers.TPESampler(seed=0),
+                                    study_name=name, storage=f"sqlite:///{TUNED / 'optuna.db'}", load_if_exists=True)
         t = time.time()
-        study.optimize(f, n_trials=trials)
+        done = len([x for x in study.trials if x.state.is_finished()])
+        study.optimize(f, n_trials=max(trials.get(name, 10) - done, 0))
         best = dict(study.best_params, max_steps=MAX_STEPS)
         rec = {"model": name, "best": best, "best_value": study.best_value, "trials": [
             {"params": tr_.params, "value": tr_.value} for tr_ in study.trials]}
@@ -124,10 +129,11 @@ def main(argv=None):
     ap.add_argument("cmd", choices=["tune", "run", "spatial"])
     ap.add_argument("--models", nargs="+", default=["MLP", "NHITS", "TFT"])
     ap.add_argument("--splits", nargs="+", default=["temporal"])
-    ap.add_argument("--trials", type=int, default=15)
+    ap.add_argument("--trials", type=int, nargs="+", default=None,
+                    help="trials per model, in --models order (default: TRIALS)")
     a = ap.parse_args(argv)
     if a.cmd == "tune":
-        tune(a.models, a.trials)
+        tune(a.models, dict(zip(a.models, a.trials)) if a.trials else TRIALS)
     elif a.cmd == "run":
         run(a.models, a.splits)
     else:

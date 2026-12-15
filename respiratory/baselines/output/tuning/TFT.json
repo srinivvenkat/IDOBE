@@ -1,0 +1,60 @@
+{
+ "model": "TFT",
+ "best": {
+  "input_size": 23,
+  "learning_rate": 0.0011423254155608373,
+  "batch_size": 32,
+  "max_steps": 1000
+ },
+ "best_value": 0.830747943501604,
+ "trials": [
+  {
+   "params": {
+    "input_size": 18,
+    "learning_rate": 0.0026938830192854116,
+    "batch_size": 16
+   },
+   "value": 0.8508747054437336
+  },
+  {
+   "params": {
+    "input_size": 20,
+    "learning_rate": 0.0007501954443620128,
+    "batch_size": 32
+   },
+   "value": 0.9051465464617926
+  },
+  {
+   "params": {
+    "input_size": 23,
+    "learning_rate": 0.0011423254155608373,
+    "batch_size": 32
+   },
+   "value": 0.830747943501604
+  },
+  {
+   "params": {
+    "input_size": 9,
+    "learning_rate": 0.00010975815419380165,
+    "batch_size": 64
+   },
+   "value": 1.046799888491812
+  },
+  {
+   "params": {
+    "input_size": 26,
+    "learning_rate": 0.00396567508177101,
+    "batch_size": 32
+   },
+   "value": 0.8441239056067225
+  },
+  {
+   "params": {
+    "input_size": 20,
+    "learning_rate": 0.00019351140885595286,
+    "batch_size": 16
+   },
+   "value": 0.9320645696861366
+  }
+ ]
+}

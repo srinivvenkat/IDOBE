@@ -14,6 +14,9 @@ from .data import H
 from .scoring import QUANTILES, tidy_quantiles
 
 os.environ.setdefault("PYTORCH_ENABLE_MPS_FALLBACK", "1")
+import torch  # noqa: E402
+
+torch.set_num_threads(int(os.environ.get("IDOBE_TORCH_THREADS", "4")))
 logging.getLogger("pytorch_lightning").setLevel(logging.ERROR)
 logging.getLogger("lightning.pytorch").setLevel(logging.ERROR)
 logging.getLogger("lightning_fabric").setLevel(logging.ERROR)

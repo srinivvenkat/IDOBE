@@ -112,11 +112,155 @@ def by(df, models, col, baseline="persistence"):
 
 
 def peak_phase(df: pd.DataFrame) -> pd.Series:
+    """'pre-peak' if the target week is on or before the outbreak's core peak week, else 'post-peak'."""
     meta = load_meta().set_index("unique_id")
-    import pandas as pd_
-    wide = pd_.read_csv(__import__("respiratory.baselines.data", fromlist=["DATA"]).DATA / "outbreaks_respiratory.csv",
-                        usecols=["unique_id", "start_date"]).set_index("unique_id")
-    start = pd_.to_datetime(df.unique_id.map(wide.start_date))
-    peak = pd_.to_datetime(df.unique_id.map(meta.peak_date))
-    target = start + pd_.to_timedelta(7 * (df.origin + df.horizon), "D")
+    start = pd.to_datetime(df.unique_id.map(meta.start_date))
+    peak = pd.to_datetime(df.unique_id.map(meta.peak_date))
+    target = start + pd.to_timedelta(7 * (df.origin + df.horizon), "D")
     return np.where(target <= peak, "pre-peak", "post-peak")
+
+
+# ----------------------------------------------------------------------------- tables
+RESULTS = OUT.parent / "results"
+TABLES = OUT.parents[2] / "writeup" / "tables"
+LOCAL = ["persistence", "arima", "ets", "renewal"]
+GLOBAL = ["MLP", "NHITS", "TFT", "Chronos2"]
+LABEL = {"persistence": "Persistence", "arima": "ARIMA", "ets": "ETS", "renewal": "$R_t$-renewal",
+         "MLP": "MLP", "NHITS": "N-HiTS", "TFT": "TFT", "Chronos2": "Chronos-2 (zero-shot)",
+         "NHITS-state": "N-HiTS", "NHITS-spatial": "N-HiTS + spatial", "TFT-state": "TFT",
+         "TFT-spatial": "TFT + spatial"}
+TRACK = {**{m: "Local" for m in LOCAL}, **{m: "Global" for m in GLOBAL}}
+SPLITS = ["temporal", "random", "xpath-COVID-19", "xpath-INFLUENZA", "xpath-RSV"]
+
+
+def _available(models, split):
+    return [m for m in models if (OUT / "scores" / f"{m}__{split}.parquet").exists()
+            or (m in LOCAL and (OUT / "scores" / f"{m}__temporal.parquet").exists())]
+
+
+def _ci(r, k, fmt="{:.2f}"):
+    return f"{fmt.format(r[k])} [{fmt.format(r[k + '_lo'])}, {fmt.format(r[k + '_hi'])}]"
+
+
+def main_table(t: pd.DataFrame) -> str:
+    lines = [r"\begin{tabular}{llcccccc}", r"\toprule",
+             r"Track & Model & Rel.\ WIS [95\% CI] & Rel.\ MAE & NWIS & Cov.\ 50\% & Cov.\ 95\% & Bias \\",
+             r"\midrule"]
+    t = t.assign(track=t.model.map(TRACK)).sort_values(["track", "rel_wis"], ascending=[False, True])
+    prev = None
+    for _, r in t.iterrows():
+        if prev is not None and r.track != prev:
+            lines.append(r"\midrule")
+        lines.append(f"{r.track if r.track != prev else ''} & {LABEL[r.model]} & {_ci(r, 'rel_wis')} & "
+                     f"{r.rel_mae:.2f} & {r.nwis:.2f} & {r.cov50:.2f} & {r.cov95:.2f} & {r.bias:.2f} \\\\")
+        prev = r.track
+    lines += [r"\bottomrule", r"\end{tabular}"]
+    return "\n".join(lines) + "\n"
+
+
+def wide_table(t: pd.DataFrame, col: str, colfmt=None, header=None) -> str:
+    p = t.pivot(index="model", columns=col, values="rel_wis")
+    order = [m for m in LOCAL + GLOBAL + list(p.index) if m in p.index]
+    p = p.loc[list(dict.fromkeys(order))]
+    cols = list(p.columns)
+    lines = [r"\begin{tabular}{l" + "c" * len(cols) + "}", r"\toprule",
+             "Model & " + " & ".join(header(c) if header else str(c) for c in cols) + r" \\", r"\midrule"]
+    best = p.min(axis=0)
+    for m, row in p.iterrows():
+        cells = [(r"\textbf{%.2f}" if v == best[c] else "%.2f") % v if np.isfinite(v) else "--"
+                 for c, v in row.items()]
+        lines.append(f"{LABEL.get(m, m)} & " + " & ".join(cells) + r" \\")
+    lines += [r"\bottomrule", r"\end{tabular}"]
+    return "\n".join(lines) + "\n"
+
+
+def main():
+    RESULTS.mkdir(parents=True, exist_ok=True)
+    TABLES.mkdir(parents=True, exist_ok=True)
+    out = {}
+    # 1. temporal hold-out, all models
+    ms = _available(LOCAL + GLOBAL, "temporal")
+    df = load_scores("temporal", ms)
+    t = summarize(df, ms)
+    t.to_csv(RESULTS / "temporal_overall.csv", index=False)
+    (TABLES / "results_overall.tex").write_text(main_table(t))
+    hz = by(df, ms, "horizon")
+    hz.to_csv(RESULTS / "temporal_by_horizon.csv", index=False)
+    (TABLES / "results_by_horizon.tex").write_text(wide_table(hz, "horizon", header=lambda h: f"$h={h}$"))
+    df["phase"] = peak_phase(df)
+    ph = by(df, ms, "phase")
+    ph.to_csv(RESULTS / "temporal_by_phase.csv", index=False)
+    lv = by(df, ms, "geo_level")
+    lv.to_csv(RESULTS / "temporal_by_level.csv", index=False)
+    src = by(df, ms, "source")
+    src.to_csv(RESULTS / "temporal_by_source.csv", index=False)
+    dis = by(df, ms, "disease")
+    dis.to_csv(RESULTS / "temporal_by_disease.csv", index=False)
+    lvsrc = pd.concat([lv.rename(columns={"geo_level": "group"}), src.rename(columns={"source": "group"}),
+                       ph.rename(columns={"phase": "group"})])
+    order = ["national", "hhs_region", "state", "hsa", "ILINET", "NHSN", "NSSP", "RESP_NET", "pre-peak", "post-peak"]
+    lvsrc["group"] = pd.Categorical(lvsrc.group, order, ordered=True)
+    names = {"national": "Nat.", "hhs_region": "HHS", "state": "State", "hsa": "HSA", "ILINET": "ILINet",
+             "NHSN": "NHSN", "NSSP": "NSSP", "RESP_NET": "RESP-NET", "pre-peak": "Pre-peak", "post-peak": "Post-peak"}
+    (TABLES / "results_by_group.tex").write_text(wide_table(lvsrc.sort_values("group"), "group", header=names.get))
+    # 2. leakage and cross-pathogen: relative WIS of global models under each split, same targets per split
+    rows = []
+    for sp in SPLITS:
+        ms_sp = _available(["persistence"] + GLOBAL, sp)
+        if len(ms_sp) < 2:
+            continue
+        s = summarize(load_scores(sp, ms_sp), ms_sp)
+        rows.append(s.assign(split=sp))
+        if sp.startswith("xpath-"):   # same pathogen, trained with it (temporal split), for the gap
+            d = load_scores("temporal", ms_sp)
+            d = d[d.disease.map(lambda x: "INFLUENZA" if x == "ILI" else x) == sp.split("-", 1)[1]]
+            rows.append(summarize(d, ms_sp).assign(split=f"temporal-{sp.split('-', 1)[1]}"))
+    if rows:
+        lk = pd.concat(rows)
+        lk.to_csv(RESULTS / "splits.csv", index=False)
+        lk = lk[lk.model != "persistence"]
+        hdr = {"temporal": "Temporal", "random": "Random (v1)", "xpath-COVID-19": "COVID-19 (x)",
+               "temporal-COVID-19": "COVID-19 (t)", "xpath-INFLUENZA": "Flu/ILI (x)",
+               "temporal-INFLUENZA": "Flu/ILI (t)", "xpath-RSV": "RSV (x)", "temporal-RSV": "RSV (t)"}
+        lk["split"] = pd.Categorical(lk.split, list(hdr), ordered=True)
+        (TABLES / "results_splits.tex").write_text(wide_table(lk.sort_values("split"), "split", header=hdr.get))
+    # 3. spatio-temporal track
+    sm = [m for m in ["persistence", "NHITS-state", "NHITS-spatial", "TFT-state", "TFT-spatial"]
+          if (OUT / "scores" / f"{m}__spatial.parquet").exists() or m == "persistence"]
+    if len(sm) > 1:
+        d = load_scores("spatial", sm)
+        s = summarize(d, sm)
+        s.to_csv(RESULTS / "spatial.csv", index=False)
+        out["spatial"] = s
+        (TABLES / "results_spatial.tex").write_text(_spatial_table(s))
+    # 4. full-season track
+    fm = [m for m in LOCAL + GLOBAL if (OUT / "scores" / f"{m}__fullseason.parquet").exists()]
+    if len(fm) > 1:
+        frames = []
+        for m in fm:
+            f = pd.read_parquet(OUT / "scores" / f"{m}__fullseason.parquet")
+            frames.append(f)
+        d = pd.concat(frames, ignore_index=True)
+        common = d.groupby(KEYS).model.nunique()
+        keep = common[common == len(fm)].index
+        d = d.set_index(KEYS).loc[keep].reset_index()
+        meta = load_meta().drop_duplicates("series_id").set_index("series_id")
+        d["disease"] = d.series_id.map(meta.disease)
+        s = summarize(d, fm)
+        s.to_csv(RESULTS / "fullseason.csv", index=False)
+        (TABLES / "results_fullseason.tex").write_text(_spatial_table(s))
+    print(t[["model", "rel_wis", "rel_wis_lo", "rel_wis_hi", "cov50", "cov95"]].round(3).to_string())
+
+
+def _spatial_table(s: pd.DataFrame) -> str:
+    lines = [r"\begin{tabular}{lccccc}", r"\toprule",
+             r"Model & Rel.\ WIS [95\% CI] & Rel.\ MAE & Cov.\ 50\% & Cov.\ 95\% & Bias \\", r"\midrule"]
+    for _, r in s.iterrows():
+        lines.append(f"{LABEL.get(r.model, r.model)} & {_ci(r, 'rel_wis')} & {r.rel_mae:.2f} & {r.cov50:.2f} & "
+                     f"{r.cov95:.2f} & {r.bias:.2f} \\\\")
+    lines += [r"\bottomrule", r"\end{tabular}"]
+    return "\n".join(lines) + "\n"
+
+
+if __name__ == "__main__":
+    main()

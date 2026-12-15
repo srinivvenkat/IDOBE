@@ -1,0 +1,92 @@
+{
+ "model": "NHITS",
+ "best": {
+  "input_size": 19,
+  "learning_rate": 0.0016756813861488488,
+  "batch_size": 32,
+  "max_steps": 1000
+ },
+ "best_value": 0.8044236575573441,
+ "trials": [
+  {
+   "params": {
+    "input_size": 18,
+    "learning_rate": 0.0026938830192854116,
+    "batch_size": 16
+   },
+   "value": 0.8215530514156074
+  },
+  {
+   "params": {
+    "input_size": 20,
+    "learning_rate": 0.0007501954443620128,
+    "batch_size": 32
+   },
+   "value": 0.8140001338640666
+  },
+  {
+   "params": {
+    "input_size": 23,
+    "learning_rate": 0.0011423254155608373,
+    "batch_size": 32
+   },
+   "value": 0.8198681429472113
+  },
+  {
+   "params": {
+    "input_size": 9,
+    "learning_rate": 0.00010975815419380165,
+    "batch_size": 64
+   },
+   "value": 0.899005038229991
+  },
+  {
+   "params": {
+    "input_size": 26,
+    "learning_rate": 0.00396567508177101,
+    "batch_size": 32
+   },
+   "value": 0.8163745573329179
+  },
+  {
+   "params": {
+    "input_size": 20,
+    "learning_rate": 0.00019351140885595286,
+    "batch_size": 16
+   },
+   "value": 0.829818852601392
+  },
+  {
+   "params": {
+    "input_size": 13,
+    "learning_rate": 0.003535634629148813,
+    "batch_size": 32
+   },
+   "value": 0.8629617638891953
+  },
+  {
+   "params": {
+    "input_size": 19,
+    "learning_rate": 0.0016756813861488488,
+    "batch_size": 32
+   },
+   "value": 0.8044236575573441
+  },
+  {
+   "params": {
+    "input_size": 14,
+    "learning_rate": 0.0007482796037620795,
+    "batch_size": 16
+   },
+   "value": 0.8455662288367717
+  },
+  {
+   "params": {
+    "input_size": 20,
+    "learning_rate": 0.0002634905974115614,
+    "batch_size": 64
+   },
+   "value": 0.8366438383447081
+  }
+ ]
+}

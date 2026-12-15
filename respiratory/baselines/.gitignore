@@ -1,3 +1,4 @@
 output/model-output/
 output/scores/
+output/tuning/optuna.db
 __pycache__/
