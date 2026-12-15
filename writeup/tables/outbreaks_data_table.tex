@@ -1,21 +1,24 @@
-\begin{tabular}{lllrllr}
-% \small
+\begin{tabular}{lllllrrrllrr}
 \toprule
- disease & event & \# outbreaks & start date & end date & \# years \\
+Disease & Outcome & Source & Levels & Series & Outbreaks & Sub-state & First onset & Last end & Med.\ dur. & Hold-out \\
 \midrule
-CHICKENPOX [VARICELLA] & CASES & 25 & 1972-02-19 & 1982-08-07 & 10 \\
-COVID-19 & CASES & 981 & 2020-03-21 & 2025-05-10 & 5 \\
-COVID-19 & HOSPITALIZATIONS & 473 & 2020-07-18 & 2025-05-31 & 5 \\
-DIPHTHERIA & CASES & 1062 & 1927-12-03 & 1978-11-18 & 51 \\
-ILI & PERCENT UNWEIGHTED & 867 & 2010-09-11 & 2025-05-31 & 15 \\
-INFLUENZA & HOSPITALIZATIONS & 337 & 2020-10-24 & 2025-05-31 & 5 \\
-MEASLES & CASES & 1517 & 1927-12-24 & 1997-05-17 & 69 \\
-POLIOMYELITIS & CASES & 2442 & 1921-12-31 & 1971-08-21 & 50 \\
-RSV & HOSPITALIZATIONS & 55 & 2023-11-11 & 2025-05-31 & 2 \\
-RUBELLA & CASES & 84 & 1966-10-01 & 1997-03-08 & 30 \\
-SCARLET FEVER & CASES & 1333 & 1927-11-05 & 1967-02-04 & 39 \\
-SMALLPOX & CASES & 1324 & 1910-08-06 & 1949-05-07 & 39 \\
-TYPHOID FEVER [ENTERIC FEVER] & CASES & 48 & 1928-04-21 & 1963-06-29 & 35 \\
-WHOOPING COUGH [PERTUSSIS] & CASES & 251 & 1937-03-20 & 2015-05-09 & 78 \\
+COVID-19 & cases & JHU CSSE & Nat., State, County & 3,279 & 16,212 & 15,896 & 2020-02 & 2023-02 & 15 & 0 \\
+COVID-19 & deaths & JHU CSSE & Nat., State, County & 3,279 & 9,328 & 9,090 & 2020-02 & 2023-02 & 18 & 0 \\
+COVID-19 & hosp. admissions & NHSN & Nat., HHS, State & 67 & 672 & 0 & 2020-08 & 2026-10 & 19 & 226 \\
+COVID-19 & hosp. rate (/100k) & RESP-NET & Nat., State & 17 & 172 & 0 & 2020-03 & 2026-10 & 18 & 49 \\
+COVID-19 & \% ED visits & NSSP & Nat., State, HSA & 727 & 4,247 & 3,889 & 2022-10 & 2026-10 & 19 & 2,387 \\
+\midrule
+ILI & \% ILI (unweighted) & ILINet & Nat., HHS, State & 66 & 1,188 & 0 & 1997-10 & 2026-06 & 32 & 122 \\
+ILI & \% ILI (weighted) & ILINet & Nat., HHS & 11 & 321 & 0 & 1997-10 & 2026-06 & 30 & 22 \\
+\midrule
+Influenza & hosp. admissions & NHSN & Nat., HHS, State & 67 & 405 & 0 & 2020-10 & 2026-06 & 18 & 132 \\
+Influenza & hosp. rate (/100k) & RESP-NET & Nat., State & 17 & 111 & 0 & 2018-11 & 2026-05 & 16 & 30 \\
+Influenza & \% ED visits & NSSP & Nat., State, HSA & 727 & 2,916 & 2,708 & 2022-10 & 2026-10 & 17 & 1,453 \\
+\midrule
+RSV & hosp. admissions & NHSN & Nat., HHS, State & 67 & 157 & 0 & 2023-11 & 2026-10 & 24 & 130 \\
+RSV & hosp. rate (/100k) & RESP-NET & Nat., State & 15 & 94 & 0 & 2018-10 & 2026-07 & 23 & 29 \\
+RSV & \% ED visits & NSSP & Nat., State, HSA & 727 & 2,685 & 2,492 & 2022-10 & 2026-10 & 20 & 1,441 \\
+\midrule
+Total & & & & 8,760 & 38,508 & 34,075 & & & 18 & 6,021 \\
 \bottomrule
 \end{tabular}

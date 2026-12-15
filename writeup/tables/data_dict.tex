@@ -1,17 +1,28 @@
 \begin{table}[t!]
-    \caption{Data dictionary describing the metadata and structure of the dataset.}
+    \caption{Data dictionary. The first block is the outbreak file (same columns as v1); the second is the metadata file, joined on \texttt{unique\_id}. All values are weekly incident quantities.}
     \centering
-    \resizebox{0.9\linewidth}{!}{%
-    \begin{tabular}{|p{2cm}|p{5cm}|}
+    \resizebox{0.95\linewidth}{!}{%
+    \begin{tabular}{|p{2.6cm}|p{5.4cm}|}
     \toprule
-         \texttt{unique\_id} & An unique identification number for each outbreak \\
-         \texttt{disease} & Type of disease (COVID-19, influenza, Smallpox, etc.)\\
-         \texttt{location} & Name of the location (US states, countries, etc.) \\
-         \texttt{event} & Type of burden indicator (cases, hospitalizations, etc.) \\
-         \texttt{start\_date} & Start date of the outbreak (end-of-week Saturday date) \\
-         \texttt{end\_date} & End date of the outbreak (end-of-week Saturday date) \\
-         \texttt{duration} & Duration of the outbreak (in weeks) \\
-         $[0-59]$ & Values observed for the particular outbreak for given week (counts, \%)\\  
+         \texttt{unique\_id} & Unique identifier of the outbreak (from 100001) \\
+         \texttt{disease} & COVID-19, INFLUENZA, RSV or ILI\\
+         \texttt{location} & Name of the location (nation, HHS region, state, HSA or county) \\
+         \texttt{event} & Outcome: CASES, DEATHS, HOSPITALIZATIONS, HOSPITALIZATION\_RATE, PERCENT\_ED\_VISITS, PERCENT\_UNWEIGHTED, PERCENT\_WEIGHTED \\
+         \texttt{start\_date}, \texttt{end\_date} & First and last week in the row, including context padding (week-ending Saturday) \\
+         \texttt{duration} & Core outbreak length in weeks, onset to end, excluding padding (8--51) \\
+         \texttt{total} & Sum of the values in the row \\
+         $[0-59]$ & Weekly values: \texttt{duration} + up to 4 weeks of context on each side\\
+    \midrule
+         \texttt{series\_id} & Identifier of the full series the outbreak was cut from \\
+         \texttt{source} & ILINET, RESP\_NET, NHSN, NSSP or JHU\_CSSE \\
+         \texttt{geo\_level}, \texttt{location\_fips} & Spatial level (national, hhs\_region, state, hsa, county) and FIPS, HHS or HSA code \\
+         \texttt{target} & Hubverse target name, where one exists (e.g.\ \texttt{wk inc flu hosp}) \\
+         \texttt{core\_start\_date}, \texttt{peak\_date}, \texttt{core\_end\_date} & Onset, peak and end of the core outbreak \\
+         \texttt{season} & Season of the peak week (July 1 boundary) \\
+         \texttt{holdout} & True for the 2024--25 and 2025--26 seasons \\
+         \texttt{truncated} & Context padding was cut short by a series edge or a reporting gap \\
+         \texttt{n\_interpolated} & Number of interpolated weeks in the row \\
+         \texttt{method}, \texttt{method\_version}, \texttt{as\_of} & Segmentation method and version; data vintage \\
          \bottomrule
     \end{tabular}
     \label{tab:data_dict}
