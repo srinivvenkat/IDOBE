@@ -1,0 +1,11 @@
+sample,kendall_tau,tau_lo,tau_hi,same_best_model,best_real,best_synthetic,global_beat_local_all,disease
+holdout,0.929,0.857,0.929,True,TFT,TFT,True,
+stress,0.857,0.786,0.857,True,TFT,TFT,True,
+holdout,0.929,,,,,,,COVID-19
+holdout,0.643,,,,,,,ILI
+holdout,0.929,,,,,,,INFLUENZA
+holdout,0.857,,,,,,,RSV
+stress,0.786,,,,,,,COVID-19
+stress,0.643,,,,,,,ILI
+stress,0.929,,,,,,,INFLUENZA
+stress,0.714,,,,,,,RSV

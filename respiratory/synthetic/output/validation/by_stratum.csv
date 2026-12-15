@@ -1,0 +1,55 @@
+group,n_real_holdout,sample,n,auc,auc_core,ks_pass_rate,ks_fail
+COVID-19|NHSN|state,184,"null, real B",92,0.371,0.451,1.0,
+COVID-19|NHSN|state,184,"null, real 2022-24",92,0.858,0.756,0.438,"entropy,variance,excess_kurtosis,lag1_ac,peak_frac,dlog_sd,dispersion,n_obs,log_total"
+COVID-19|NHSN|state,184,renewal (in-dist),92,0.776,0.59,0.75,"zero_frac,dlog_sd,dispersion,log_total"
+COVID-19|NHSN|state,184,renewal (stress),92,0.763,0.692,0.625,"entropy,mean,median,variance,peak_frac,n_obs"
+COVID-19|NHSN|state,184,fpca+,92,0.9,0.827,0.375,"entropy,PE,variance,excess_kurtosis,lag1_ac,zero_frac,peak_frac,dlog_sd,dispersion,log_total"
+COVID-19|NSSP|hsa,2193,"null, real B",300,0.494,0.505,0.938,lag1_ac
+COVID-19|NSSP|hsa,2193,"null, real 2022-24",300,0.931,0.711,0.5,"entropy,variance,skewness,excess_kurtosis,peak_frac,dispersion,log_total,peak_pos"
+COVID-19|NSSP|hsa,2193,renewal (in-dist),300,0.87,0.764,0.312,"entropy,mean,median,variance,excess_kurtosis,lag1_ac,zero_frac,integer_frac,peak_frac,n_obs,log_total"
+COVID-19|NSSP|hsa,2193,renewal (stress),300,0.826,0.795,0.312,"mean,median,variance,skewness,excess_kurtosis,lag1_ac,zero_frac,dlog_sd,dispersion,n_obs,log_total"
+COVID-19|NSSP|hsa,2193,fpca+,300,0.961,0.883,0.188,"entropy,PE,median,variance,excess_kurtosis,lag1_ac,zero_frac,integer_frac,peak_frac,dlog_sd,dispersion,n_obs,log_total"
+COVID-19|NSSP|state,190,"null, real B",95,0.488,0.505,1.0,
+COVID-19|NSSP|state,190,"null, real 2022-24",95,0.965,0.742,0.625,"mean,median,excess_kurtosis,dlog_sd,dispersion,log_total"
+COVID-19|NSSP|state,190,renewal (in-dist),95,0.889,0.876,0.5,"PE,mean,median,variance,excess_kurtosis,lag1_ac,dlog_sd,n_obs"
+COVID-19|NSSP|state,190,renewal (stress),95,0.927,0.889,0.438,"PE,mean,median,variance,excess_kurtosis,lag1_ac,dlog_sd,dispersion,n_obs"
+COVID-19|NSSP|state,190,fpca+,95,0.965,0.761,0.625,"mean,median,peak_frac,dispersion,n_obs,log_total"
+ILI|ILINET|state,100,"null, real B",50,0.462,0.505,1.0,
+ILI|ILINET|state,100,"null, real 2022-24",50,0.552,0.584,0.938,excess_kurtosis
+ILI|ILINET|state,100,renewal (in-dist),50,0.888,0.821,0.688,"PE,excess_kurtosis,zero_frac,integer_frac,peak_frac"
+ILI|ILINET|state,100,renewal (stress),50,0.856,0.862,0.562,"PE,excess_kurtosis,lag1_ac,zero_frac,integer_frac,dispersion,log_total"
+ILI|ILINET|state,100,fpca+,50,0.716,0.75,0.812,"skewness,excess_kurtosis,lag1_ac"
+INFLUENZA|NHSN|state,110,"null, real B",55,0.408,0.431,1.0,
+INFLUENZA|NHSN|state,110,"null, real 2022-24",55,0.813,0.824,0.938,lag1_ac
+INFLUENZA|NHSN|state,110,renewal (in-dist),55,0.873,0.917,0.5,"entropy,PE,mean,median,variance,peak_frac,dispersion,n_obs"
+INFLUENZA|NHSN|state,110,renewal (stress),55,0.947,0.965,0.188,"entropy,PE,mean,median,variance,skewness,excess_kurtosis,lag1_ac,dlog_sd,dispersion,n_obs,log_total,peak_pos"
+INFLUENZA|NHSN|state,110,fpca+,55,0.889,0.731,0.562,"entropy,mean,variance,lag1_ac,peak_frac,dlog_sd,n_obs"
+INFLUENZA|NSSP|hsa,1349,"null, real B",300,0.537,0.515,1.0,
+INFLUENZA|NSSP|hsa,1349,"null, real 2022-24",300,0.825,0.774,0.5,"entropy,mean,median,variance,excess_kurtosis,dispersion,n_obs,log_total"
+INFLUENZA|NSSP|hsa,1349,renewal (in-dist),300,0.946,0.905,0.062,"entropy,PE,mean,median,variance,skewness,excess_kurtosis,lag1_ac,zero_frac,integer_frac,peak_frac,dispersion,n_obs,log_total,peak_pos"
+INFLUENZA|NSSP|hsa,1349,renewal (stress),300,0.957,0.913,0.0,"entropy,PE,mean,median,variance,skewness,excess_kurtosis,lag1_ac,zero_frac,integer_frac,peak_frac,dlog_sd,dispersion,n_obs,log_total,peak_pos"
+INFLUENZA|NSSP|hsa,1349,fpca+,300,0.917,0.867,0.125,"entropy,PE,mean,median,variance,excess_kurtosis,lag1_ac,zero_frac,integer_frac,dlog_sd,dispersion,n_obs,log_total,peak_pos"
+INFLUENZA|NSSP|state,102,"null, real B",51,0.397,0.538,1.0,
+INFLUENZA|NSSP|state,102,"null, real 2022-24",51,0.895,0.854,0.438,"entropy,mean,median,variance,skewness,excess_kurtosis,zero_frac,n_obs,log_total"
+INFLUENZA|NSSP|state,102,renewal (in-dist),51,0.99,0.989,0.125,"entropy,PE,mean,median,variance,skewness,excess_kurtosis,lag1_ac,zero_frac,peak_frac,dispersion,n_obs,log_total,peak_pos"
+INFLUENZA|NSSP|state,102,renewal (stress),51,0.998,0.996,0.125,"entropy,PE,mean,median,variance,skewness,excess_kurtosis,lag1_ac,zero_frac,integer_frac,dispersion,n_obs,log_total,peak_pos"
+INFLUENZA|NSSP|state,102,fpca+,51,0.925,0.943,0.438,"entropy,mean,median,variance,skewness,lag1_ac,zero_frac,n_obs,peak_pos"
+RSV|NHSN|state,108,"null, real B",54,0.624,0.602,1.0,
+RSV|NHSN|state,108,renewal (in-dist),54,0.958,0.887,0.188,"entropy,mean,median,variance,skewness,excess_kurtosis,lag1_ac,zero_frac,peak_frac,dlog_sd,dispersion,n_obs,log_total"
+RSV|NHSN|state,108,renewal (stress),54,0.988,0.933,0.188,"entropy,PE,mean,median,variance,skewness,excess_kurtosis,lag1_ac,zero_frac,peak_frac,dispersion,n_obs,log_total"
+RSV|NHSN|state,108,fpca+,54,0.983,0.981,0.125,"entropy,PE,mean,median,variance,skewness,lag1_ac,zero_frac,peak_frac,dlog_sd,dispersion,n_obs,log_total,peak_pos"
+RSV|NSSP|hsa,1337,"null, real B",300,0.491,0.458,1.0,
+RSV|NSSP|hsa,1337,"null, real 2022-24",300,0.739,0.721,0.25,"entropy,mean,median,variance,skewness,excess_kurtosis,peak_frac,dlog_sd,dispersion,n_obs,log_total,peak_pos"
+RSV|NSSP|hsa,1337,renewal (in-dist),300,0.891,0.779,0.188,"entropy,mean,median,variance,skewness,excess_kurtosis,lag1_ac,zero_frac,integer_frac,dispersion,n_obs,log_total,peak_pos"
+RSV|NSSP|hsa,1337,renewal (stress),300,0.87,0.808,0.062,"entropy,PE,mean,median,variance,skewness,excess_kurtosis,lag1_ac,zero_frac,integer_frac,peak_frac,dispersion,n_obs,log_total,peak_pos"
+RSV|NSSP|hsa,1337,fpca+,300,0.954,0.882,0.062,"entropy,PE,mean,median,variance,skewness,excess_kurtosis,lag1_ac,zero_frac,integer_frac,dlog_sd,dispersion,n_obs,log_total,peak_pos"
+RSV|NSSP|state,102,"null, real B",51,0.599,0.577,1.0,
+RSV|NSSP|state,102,"null, real 2022-24",51,0.782,0.768,0.562,"mean,median,skewness,excess_kurtosis,peak_frac,dispersion,peak_pos"
+RSV|NSSP|state,102,renewal (in-dist),51,0.873,0.807,0.375,"entropy,PE,mean,median,variance,excess_kurtosis,lag1_ac,dispersion,log_total,peak_pos"
+RSV|NSSP|state,102,renewal (stress),51,0.961,0.823,0.5,"PE,mean,median,lag1_ac,zero_frac,integer_frac,dispersion,log_total"
+RSV|NSSP|state,102,fpca+,51,0.741,0.681,0.375,"PE,mean,median,skewness,excess_kurtosis,peak_frac,dispersion,n_obs,log_total,peak_pos"
+small strata (pooled),246,"null, real B",123,0.494,0.409,1.0,
+small strata (pooled),246,"null, real 2022-24",123,0.989,0.91,0.062,"entropy,PE,mean,median,skewness,excess_kurtosis,lag1_ac,zero_frac,integer_frac,peak_frac,dlog_sd,dispersion,n_obs,log_total,peak_pos"
+small strata (pooled),246,renewal (in-dist),123,0.849,0.824,0.812,"PE,mean,median"
+small strata (pooled),246,renewal (stress),123,0.921,0.869,0.5,"PE,variance,excess_kurtosis,lag1_ac,zero_frac,dispersion,log_total,peak_pos"
+small strata (pooled),246,fpca+,123,0.841,0.746,0.938,excess_kurtosis

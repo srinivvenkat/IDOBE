@@ -1,0 +1,938 @@
+{
+ "COVID-19": {
+  "holdout": {
+   "coef": [
+    -0.0045,
+    0.00182,
+    -0.00938,
+    -0.00776,
+    1.59842,
+    -0.75848
+   ],
+   "sd_common": 0.008942216915881106,
+   "sd_state": 0.02037885881781533,
+   "n": 14913,
+   "dropped_series": [
+    "JHU_CSSE|COVID-19|DEATHS|state|02",
+    "JHU_CSSE|COVID-19|DEATHS|state|10",
+    "JHU_CSSE|COVID-19|DEATHS|state|11",
+    "JHU_CSSE|COVID-19|DEATHS|state|20",
+    "JHU_CSSE|COVID-19|DEATHS|state|23",
+    "JHU_CSSE|COVID-19|DEATHS|state|30",
+    "JHU_CSSE|COVID-19|DEATHS|state|31",
+    "JHU_CSSE|COVID-19|DEATHS|state|37",
+    "JHU_CSSE|COVID-19|DEATHS|state|38",
+    "JHU_CSSE|COVID-19|DEATHS|state|40",
+    "JHU_CSSE|COVID-19|DEATHS|state|50",
+    "JHU_CSSE|COVID-19|DEATHS|state|60",
+    "JHU_CSSE|COVID-19|DEATHS|state|66",
+    "JHU_CSSE|COVID-19|DEATHS|state|69",
+    "JHU_CSSE|COVID-19|DEATHS|state|78",
+    "NHSN|COVID-19|HOSPITALIZATIONS|state|78"
+   ]
+  },
+  "by_season": {
+   "2019-20": {
+    "coef": [
+     0.07916,
+     0.0658,
+     -0.05589,
+     -0.00862,
+     1.56117,
+     -0.735
+    ],
+    "sd_common": 0.014212857868358688,
+    "sd_state": 0.0326897173849716,
+    "n": 1898,
+    "dropped_series": [
+     "JHU_CSSE|COVID-19|DEATHS|state|56",
+     "JHU_CSSE|COVID-19|DEATHS|state|69",
+     "JHU_CSSE|COVID-19|DEATHS|state|78"
+    ]
+   },
+   "2020-21": {
+    "coef": [
+     0.00097,
+     0.00897,
+     -0.01174,
+     -0.01137,
+     1.61024,
+     -0.75602
+    ],
+    "sd_common": 0.007776498703660485,
+    "sd_state": 0.02493099419846289,
+    "n": 8465,
+    "dropped_series": [
+     "JHU_CSSE|COVID-19|DEATHS|state|02",
+     "JHU_CSSE|COVID-19|DEATHS|state|15",
+     "JHU_CSSE|COVID-19|DEATHS|state|40",
+     "JHU_CSSE|COVID-19|DEATHS|state|66",
+     "JHU_CSSE|COVID-19|DEATHS|state|78",
+     "NHSN|COVID-19|HOSPITALIZATIONS|state|78"
+    ]
+   },
+   "2021-22": {
+    "coef": [
+     0.00786,
+     0.00201,
+     -0.0117,
+     -0.01607,
+     1.62156,
+     -0.76353
+    ],
+    "sd_common": 0.01075984438508063,
+    "sd_state": 0.03547234026185682,
+    "n": 9043,
+    "dropped_series": [
+     "JHU_CSSE|COVID-19|DEATHS|state|02",
+     "JHU_CSSE|COVID-19|DEATHS|state|31",
+     "JHU_CSSE|COVID-19|DEATHS|state|37",
+     "JHU_CSSE|COVID-19|DEATHS|state|66",
+     "JHU_CSSE|COVID-19|DEATHS|state|69",
+     "JHU_CSSE|COVID-19|DEATHS|state|78",
+     "NHSN|COVID-19|HOSPITALIZATIONS|state|60"
+    ]
+   },
+   "2022-23": {
+    "coef": [
+     -0.00629,
+     0.00383,
+     -0.00686,
+     -0.00747,
+     1.51669,
+     -0.72022
+    ],
+    "sd_common": 0.00806868344990948,
+    "sd_state": 0.023358737630053243,
+    "n": 8767,
+    "dropped_series": [
+     "JHU_CSSE|COVID-19|DEATHS|state|02",
+     "JHU_CSSE|COVID-19|DEATHS|state|11",
+     "JHU_CSSE|COVID-19|DEATHS|state|20",
+     "JHU_CSSE|COVID-19|DEATHS|state|23",
+     "JHU_CSSE|COVID-19|DEATHS|state|31",
+     "JHU_CSSE|COVID-19|DEATHS|state|37",
+     "JHU_CSSE|COVID-19|DEATHS|state|38",
+     "JHU_CSSE|COVID-19|DEATHS|state|50",
+     "JHU_CSSE|COVID-19|DEATHS|state|60",
+     "JHU_CSSE|COVID-19|DEATHS|state|66",
+     "JHU_CSSE|COVID-19|DEATHS|state|69",
+     "JHU_CSSE|COVID-19|DEATHS|state|78",
+     "NHSN|COVID-19|HOSPITALIZATIONS|state|78"
+    ]
+   },
+   "2023-24": {
+    "coef": [
+     -0.00258,
+     -0.00141,
+     -0.01335,
+     -0.00409,
+     1.68356,
+     -0.84027
+    ],
+    "sd_common": 0.009141112030051645,
+    "sd_state": 0.016690757751208114,
+    "n": 6254,
+    "dropped_series": [
+     "NHSN|COVID-19|HOSPITALIZATIONS|state|78"
+    ]
+   }
+  },
+  "pooled": {
+   "coef": [
+    0.00024,
+    0.00199,
+    -0.00905,
+    -0.00932,
+    1.63245,
+    -0.77587
+   ],
+   "sd_common": 0.011389506188276603,
+   "sd_state": 0.027800084744075648,
+   "n": 34061,
+   "dropped_series": [
+    "JHU_CSSE|COVID-19|DEATHS|state|02",
+    "JHU_CSSE|COVID-19|DEATHS|state|23",
+    "JHU_CSSE|COVID-19|DEATHS|state|31",
+    "JHU_CSSE|COVID-19|DEATHS|state|37",
+    "JHU_CSSE|COVID-19|DEATHS|state|40",
+    "JHU_CSSE|COVID-19|DEATHS|state|60",
+    "JHU_CSSE|COVID-19|DEATHS|state|66",
+    "JHU_CSSE|COVID-19|DEATHS|state|69",
+    "JHU_CSSE|COVID-19|DEATHS|state|78",
+    "NHSN|COVID-19|HOSPITALIZATIONS|state|78"
+   ]
+  },
+  "calibration": {
+   "beta_scale": 1.0,
+   "sd_scale": 1.5,
+   "target": {
+    "duration": 19.0,
+    "rate": 1.2004950495049505
+   },
+   "achieved": {
+    "duration": 19.0,
+    "rate": 1.397186147186147
+   },
+   "grid": [
+    {
+     "beta_scale": 1.0,
+     "sd_scale": 1.5,
+     "duration": 19.0,
+     "rate": 1.3972,
+     "loss": 0.023
+    },
+    {
+     "beta_scale": 2.0,
+     "sd_scale": 0.75,
+     "duration": 22.0,
+     "rate": 1.375,
+     "loss": 0.0399
+    },
+    {
+     "beta_scale": 1.0,
+     "sd_scale": 1.0,
+     "duration": 23.0,
+     "rate": 1.2868,
+     "loss": 0.0413
+    },
+    {
+     "beta_scale": 1.0,
+     "sd_scale": 2.0,
+     "duration": 18.0,
+     "rate": 1.4665,
+     "loss": 0.043
+    },
+    {
+     "beta_scale": 1.0,
+     "sd_scale": 3.0,
+     "duration": 16.5,
+     "rate": 1.487,
+     "loss": 0.0657
+    },
+    {
+     "beta_scale": 2.0,
+     "sd_scale": 1.0,
+     "duration": 17.0,
+     "rate": 1.5471,
+     "loss": 0.0767
+    },
+    {
+     "beta_scale": 2.0,
+     "sd_scale": 1.5,
+     "duration": 14.0,
+     "rate": 1.6851,
+     "loss": 0.2082
+    },
+    {
+     "beta_scale": 1.0,
+     "sd_scale": 0.75,
+     "duration": 30.0,
+     "rate": 1.1499,
+     "loss": 0.2105
+    },
+    {
+     "beta_scale": 2.0,
+     "sd_scale": 2.0,
+     "duration": 14.0,
+     "rate": 1.7684,
+     "loss": 0.2433
+    },
+    {
+     "beta_scale": 2.0,
+     "sd_scale": 3.0,
+     "duration": 13.0,
+     "rate": 1.8171,
+     "loss": 0.3158
+    },
+    {
+     "beta_scale": 4.0,
+     "sd_scale": 0.75,
+     "duration": 11.0,
+     "rate": 2.0087,
+     "loss": 0.5637
+    },
+    {
+     "beta_scale": 4.0,
+     "sd_scale": 1.0,
+     "duration": 11.0,
+     "rate": 2.132,
+     "loss": 0.6286
+    },
+    {
+     "beta_scale": 4.0,
+     "sd_scale": 1.5,
+     "duration": 10.0,
+     "rate": 2.2262,
+     "loss": 0.7934
+    },
+    {
+     "beta_scale": 4.0,
+     "sd_scale": 3.0,
+     "duration": 10.0,
+     "rate": 2.2738,
+     "loss": 0.8199
+    },
+    {
+     "beta_scale": 4.0,
+     "sd_scale": 2.0,
+     "duration": 10.0,
+     "rate": 2.2852,
+     "loss": 0.8263
+    },
+    {
+     "beta_scale": 16.0,
+     "sd_scale": 1.0,
+     "duration": 15.0,
+     "rate": 0.4627,
+     "loss": 0.965
+    },
+    {
+     "beta_scale": 16.0,
+     "sd_scale": 3.0,
+     "duration": 8.0,
+     "rate": 0.7522,
+     "loss": 0.9668
+    },
+    {
+     "beta_scale": 8.0,
+     "sd_scale": 3.0,
+     "duration": 9.0,
+     "rate": 2.7305,
+     "loss": 1.2336
+    },
+    {
+     "beta_scale": 16.0,
+     "sd_scale": 2.0,
+     "duration": 8.0,
+     "rate": 0.5731,
+     "loss": 1.2951
+    },
+    {
+     "beta_scale": 8.0,
+     "sd_scale": 2.0,
+     "duration": 9.0,
+     "rate": 2.9632,
+     "loss": 1.3747
+    },
+    {
+     "beta_scale": 16.0,
+     "sd_scale": 1.5,
+     "duration": 9.0,
+     "rate": 0.4805,
+     "loss": 1.3967
+    },
+    {
+     "beta_scale": 16.0,
+     "sd_scale": 0.75,
+     "duration": 9.5,
+     "rate": 0.4448,
+     "loss": 1.4662
+    },
+    {
+     "beta_scale": 8.0,
+     "sd_scale": 1.5,
+     "duration": 8.0,
+     "rate": 3.0768,
+     "loss": 1.634
+    },
+    {
+     "beta_scale": 8.0,
+     "sd_scale": 0.75,
+     "duration": 8.0,
+     "rate": 3.1845,
+     "loss": 1.7
+    },
+    {
+     "beta_scale": 8.0,
+     "sd_scale": 1.0,
+     "duration": 8.0,
+     "rate": 3.1889,
+     "loss": 1.7026
+    }
+   ]
+  }
+ },
+ "INFLUENZA": {
+  "holdout": {
+   "coef": [
+    0.00118,
+    0.01243,
+    -0.01349,
+    -0.01006,
+    1.61411,
+    -0.74593
+   ],
+   "sd_common": 0.014969331331481612,
+   "sd_state": 0.02861709115086472,
+   "n": 10056,
+   "dropped_series": [
+    "NHSN|INFLUENZA|HOSPITALIZATIONS|state|60"
+   ]
+  },
+  "by_season": {
+   "2020-21": {
+    "coef": [
+     -0.01,
+     0.00211,
+     -0.00793,
+     -0.01502,
+     1.38495,
+     -0.78657
+    ],
+    "sd_common": 0.006189230528428105,
+    "sd_state": 0.025181208473503205,
+    "n": 1635,
+    "dropped_series": [
+     "NHSN|INFLUENZA|HOSPITALIZATIONS|state|02",
+     "NHSN|INFLUENZA|HOSPITALIZATIONS|state|66",
+     "NHSN|INFLUENZA|HOSPITALIZATIONS|state|78"
+    ]
+   },
+   "2021-22": {
+    "coef": [
+     -0.00058,
+     0.01335,
+     0.00886,
+     -0.0166,
+     1.51729,
+     -0.75011
+    ],
+    "sd_common": 0.011627569750358472,
+    "sd_state": 0.036882997955038306,
+    "n": 2808,
+    "dropped_series": [
+     "NHSN|INFLUENZA|HOSPITALIZATIONS|state|60"
+    ]
+   },
+   "2022-23": {
+    "coef": [
+     0.00163,
+     0.01062,
+     -0.01882,
+     -0.01671,
+     1.58324,
+     -0.70738
+    ],
+    "sd_common": 0.015144502937542322,
+    "sd_state": 0.03182112635000829,
+    "n": 4491,
+    "dropped_series": [
+     "NHSN|INFLUENZA|HOSPITALIZATIONS|state|60"
+    ]
+   },
+   "2023-24": {
+    "coef": [
+     0.00199,
+     0.02186,
+     -0.01709,
+     -0.00765,
+     1.60667,
+     -0.78124
+    ],
+    "sd_common": 0.011483316778476438,
+    "sd_state": 0.023458081701148475,
+    "n": 5565,
+    "dropped_series": [
+     "NHSN|INFLUENZA|HOSPITALIZATIONS|state|66"
+    ]
+   }
+  },
+  "pooled": {
+   "coef": [
+    -8e-05,
+    0.00917,
+    -0.01178,
+    -0.00805,
+    1.58694,
+    -0.73902
+   ],
+   "sd_common": 0.015938145532518447,
+   "sd_state": 0.03275654678546837,
+   "n": 14597,
+   "dropped_series": [
+    "NHSN|INFLUENZA|HOSPITALIZATIONS|state|60"
+   ]
+  },
+  "calibration": {
+   "beta_scale": 1.0,
+   "sd_scale": 1.0,
+   "target": {
+    "duration": 23.0,
+    "rate": 0.9739884393063584
+   },
+   "achieved": {
+    "duration": 28.0,
+    "rate": 1.1471428571428572
+   },
+   "grid": [
+    {
+     "beta_scale": 1.0,
+     "sd_scale": 1.0,
+     "duration": 28.0,
+     "rate": 1.1471,
+     "loss": 0.0655
+    },
+    {
+     "beta_scale": 1.0,
+     "sd_scale": 1.5,
+     "duration": 22.0,
+     "rate": 1.3093,
+     "loss": 0.0895
+    },
+    {
+     "beta_scale": 1.0,
+     "sd_scale": 0.75,
+     "duration": 31.0,
+     "rate": 1.0436,
+     "loss": 0.0939
+    },
+    {
+     "beta_scale": 2.0,
+     "sd_scale": 0.75,
+     "duration": 23.0,
+     "rate": 1.3271,
+     "loss": 0.0957
+    },
+    {
+     "beta_scale": 1.0,
+     "sd_scale": 2.0,
+     "duration": 20.0,
+     "rate": 1.4171,
+     "loss": 0.1602
+    },
+    {
+     "beta_scale": 1.0,
+     "sd_scale": 3.0,
+     "duration": 18.0,
+     "rate": 1.5114,
+     "loss": 0.2532
+    },
+    {
+     "beta_scale": 2.0,
+     "sd_scale": 1.0,
+     "duration": 16.0,
+     "rate": 1.5371,
+     "loss": 0.3399
+    },
+    {
+     "beta_scale": 2.0,
+     "sd_scale": 1.5,
+     "duration": 13.0,
+     "rate": 1.8179,
+     "loss": 0.7149
+    },
+    {
+     "beta_scale": 2.0,
+     "sd_scale": 2.0,
+     "duration": 12.0,
+     "rate": 1.9536,
+     "loss": 0.9077
+    },
+    {
+     "beta_scale": 2.0,
+     "sd_scale": 3.0,
+     "duration": 12.0,
+     "rate": 2.0064,
+     "loss": 0.9456
+    },
+    {
+     "beta_scale": 4.0,
+     "sd_scale": 3.0,
+     "duration": 10.0,
+     "rate": 2.6764,
+     "loss": 1.7155
+    },
+    {
+     "beta_scale": 4.0,
+     "sd_scale": 0.75,
+     "duration": 10.0,
+     "rate": 2.7264,
+     "loss": 1.7533
+    },
+    {
+     "beta_scale": 4.0,
+     "sd_scale": 2.0,
+     "duration": 10.0,
+     "rate": 2.8057,
+     "loss": 1.8131
+    },
+    {
+     "beta_scale": 4.0,
+     "sd_scale": 1.0,
+     "duration": 10.0,
+     "rate": 2.8164,
+     "loss": 1.8212
+    },
+    {
+     "beta_scale": 4.0,
+     "sd_scale": 1.5,
+     "duration": 10.0,
+     "rate": 2.8493,
+     "loss": 1.846
+    },
+    {
+     "beta_scale": 8.0,
+     "sd_scale": 3.0,
+     "duration": 8.0,
+     "rate": 2.545,
+     "loss": 2.0378
+    },
+    {
+     "beta_scale": 8.0,
+     "sd_scale": 0.75,
+     "duration": 8.0,
+     "rate": 2.6529,
+     "loss": 2.1192
+    },
+    {
+     "beta_scale": 8.0,
+     "sd_scale": 2.0,
+     "duration": 8.0,
+     "rate": 2.6907,
+     "loss": 2.1478
+    },
+    {
+     "beta_scale": 8.0,
+     "sd_scale": 1.0,
+     "duration": 8.0,
+     "rate": 2.7536,
+     "loss": 2.1953
+    },
+    {
+     "beta_scale": 8.0,
+     "sd_scale": 1.5,
+     "duration": 8.0,
+     "rate": 2.7564,
+     "loss": 2.1975
+    },
+    {
+     "beta_scale": 16.0,
+     "sd_scale": 3.0,
+     "duration": 8.0,
+     "rate": 0.2029,
+     "loss": 3.5767
+    },
+    {
+     "beta_scale": 16.0,
+     "sd_scale": 2.0,
+     "duration": 8.0,
+     "rate": 0.09,
+     "loss": 6.7872
+    },
+    {
+     "beta_scale": 16.0,
+     "sd_scale": 1.5,
+     "duration": 8.0,
+     "rate": 0.0507,
+     "loss": 9.8484
+    },
+    {
+     "beta_scale": 16.0,
+     "sd_scale": 1.0,
+     "duration": 15.0,
+     "rate": 0.03,
+     "loss": 12.2945
+    },
+    {
+     "beta_scale": 16.0,
+     "sd_scale": 0.75,
+     "duration": 15.0,
+     "rate": 0.0243,
+     "loss": 13.81
+    }
+   ]
+  }
+ },
+ "RSV": {
+  "holdout": {
+   "coef": [
+    -0.00136,
+    0.00508,
+    -0.02048,
+    -0.01017,
+    1.58105,
+    -0.6982
+   ],
+   "sd_common": 0.010018551921243643,
+   "sd_state": 0.02607281164853805,
+   "n": 5646,
+   "dropped_series": []
+  },
+  "by_season": {
+   "2019-20": {
+    "coef": [
+     -0.00179,
+     0.02465,
+     -0.02005,
+     -0.01317,
+     1.61496,
+     -0.75554
+    ],
+    "sd_common": 0.018178035838635843,
+    "sd_state": 0.0264033042030894,
+    "n": 624,
+    "dropped_series": []
+   },
+   "2020-21": {
+    "coef": [
+     0.01695,
+     -0.00349,
+     0.00665,
+     0.0098,
+     1.55938,
+     -0.78205
+    ],
+    "sd_common": 0.007106600126914379,
+    "sd_state": 0.01898894254179778,
+    "n": 624,
+    "dropped_series": []
+   },
+   "2021-22": {
+    "coef": [
+     0.00252,
+     -0.01302,
+     -0.02213,
+     -0.01492,
+     1.51927,
+     -0.72559
+    ],
+    "sd_common": 0.015809742899683597,
+    "sd_state": 0.03813712985013378,
+    "n": 624,
+    "dropped_series": []
+   },
+   "2022-23": {
+    "coef": [
+     -0.00322,
+     -0.0034,
+     -0.02511,
+     -0.01209,
+     1.54785,
+     -0.69575
+    ],
+    "sd_common": 0.009630836260830071,
+    "sd_state": 0.026285280888879884,
+    "n": 2307,
+    "dropped_series": []
+   },
+   "2023-24": {
+    "coef": [
+     0.00026,
+     0.01106,
+     -0.02452,
+     -0.00974,
+     1.57677,
+     -0.70906
+    ],
+    "sd_common": 0.008566110603206223,
+    "sd_state": 0.025443798473450994,
+    "n": 3339,
+    "dropped_series": []
+   }
+  },
+  "pooled": {
+   "coef": [
+    -0.00145,
+    0.0018,
+    -0.01586,
+    -0.00717,
+    1.60208,
+    -0.71376
+   ],
+   "sd_common": 0.013282048230809033,
+   "sd_state": 0.02734263273290431,
+   "n": 7914,
+   "dropped_series": []
+  },
+  "calibration": {
+   "beta_scale": 1.0,
+   "sd_scale": 1.5,
+   "target": {
+    "duration": 20.0,
+    "rate": 0.7962962962962963
+   },
+   "achieved": {
+    "duration": 25.0,
+    "rate": 1.0921052631578947
+   },
+   "grid": [
+    {
+     "beta_scale": 1.0,
+     "sd_scale": 1.5,
+     "duration": 25.0,
+     "rate": 1.0921,
+     "loss": 0.1496
+    },
+    {
+     "beta_scale": 2.0,
+     "sd_scale": 0.75,
+     "duration": 26.0,
+     "rate": 1.0842,
+     "loss": 0.1641
+    },
+    {
+     "beta_scale": 1.0,
+     "sd_scale": 2.0,
+     "duration": 22.0,
+     "rate": 1.1816,
+     "loss": 0.1648
+    },
+    {
+     "beta_scale": 1.0,
+     "sd_scale": 0.75,
+     "duration": 28.0,
+     "rate": 1.0053,
+     "loss": 0.1675
+    },
+    {
+     "beta_scale": 1.0,
+     "sd_scale": 1.0,
+     "duration": 28.0,
+     "rate": 1.0171,
+     "loss": 0.1731
+    },
+    {
+     "beta_scale": 2.0,
+     "sd_scale": 1.0,
+     "duration": 24.0,
+     "rate": 1.1645,
+     "loss": 0.1777
+    },
+    {
+     "beta_scale": 1.0,
+     "sd_scale": 3.0,
+     "duration": 19.0,
+     "rate": 1.2842,
+     "loss": 0.231
+    },
+    {
+     "beta_scale": 2.0,
+     "sd_scale": 1.5,
+     "duration": 18.0,
+     "rate": 1.325,
+     "loss": 0.2704
+    },
+    {
+     "beta_scale": 16.0,
+     "sd_scale": 3.0,
+     "duration": 14.0,
+     "rate": 0.5158,
+     "loss": 0.3158
+    },
+    {
+     "beta_scale": 2.0,
+     "sd_scale": 2.0,
+     "duration": 16.0,
+     "rate": 1.4434,
+     "loss": 0.4036
+    },
+    {
+     "beta_scale": 2.0,
+     "sd_scale": 3.0,
+     "duration": 15.0,
+     "rate": 1.5987,
+     "loss": 0.5685
+    },
+    {
+     "beta_scale": 16.0,
+     "sd_scale": 2.0,
+     "duration": 15.0,
+     "rate": 0.3868,
+     "loss": 0.604
+    },
+    {
+     "beta_scale": 4.0,
+     "sd_scale": 0.75,
+     "duration": 12.0,
+     "rate": 1.6105,
+     "loss": 0.757
+    },
+    {
+     "beta_scale": 16.0,
+     "sd_scale": 1.5,
+     "duration": 16.0,
+     "rate": 0.3276,
+     "loss": 0.8385
+    },
+    {
+     "beta_scale": 16.0,
+     "sd_scale": 1.0,
+     "duration": 16.0,
+     "rate": 0.3132,
+     "loss": 0.9208
+    },
+    {
+     "beta_scale": 4.0,
+     "sd_scale": 1.0,
+     "duration": 11.0,
+     "rate": 1.8184,
+     "loss": 1.0393
+    },
+    {
+     "beta_scale": 16.0,
+     "sd_scale": 0.75,
+     "duration": 16.0,
+     "rate": 0.2882,
+     "loss": 1.083
+    },
+    {
+     "beta_scale": 4.0,
+     "sd_scale": 1.5,
+     "duration": 11.0,
+     "rate": 2.0513,
+     "loss": 1.2528
+    },
+    {
+     "beta_scale": 4.0,
+     "sd_scale": 2.0,
+     "duration": 10.0,
+     "rate": 2.1526,
+     "loss": 1.4694
+    },
+    {
+     "beta_scale": 4.0,
+     "sd_scale": 3.0,
+     "duration": 10.0,
+     "rate": 2.2118,
+     "loss": 1.5241
+    },
+    {
+     "beta_scale": 8.0,
+     "sd_scale": 3.0,
+     "duration": 8.0,
+     "rate": 2.5737,
+     "loss": 2.2158
+    },
+    {
+     "beta_scale": 8.0,
+     "sd_scale": 2.0,
+     "duration": 8.0,
+     "rate": 2.7526,
+     "loss": 2.378
+    },
+    {
+     "beta_scale": 8.0,
+     "sd_scale": 1.5,
+     "duration": 8.0,
+     "rate": 2.8145,
+     "loss": 2.4336
+    },
+    {
+     "beta_scale": 8.0,
+     "sd_scale": 0.75,
+     "duration": 8.0,
+     "rate": 2.8868,
+     "loss": 2.4984
+    },
+    {
+     "beta_scale": 8.0,
+     "sd_scale": 1.0,
+     "duration": 8.0,
+     "rate": 2.8895,
+     "loss": 2.5007
+    }
+   ]
+  }
+ }
+}

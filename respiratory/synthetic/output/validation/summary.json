@@ -1,0 +1,102 @@
+{
+ "pooled": [
+  {
+   "sample": "null, real B",
+   "auc": 0.504,
+   "auc_core": 0.492
+  },
+  {
+   "sample": "null, real 2022-24",
+   "auc": 0.873,
+   "auc_core": 0.752
+  },
+  {
+   "sample": "renewal (in-dist)",
+   "auc": 0.899,
+   "auc_core": 0.824
+  },
+  {
+   "sample": "renewal (stress)",
+   "auc": 0.891,
+   "auc_core": 0.831
+  },
+  {
+   "sample": "fpca+",
+   "auc": 0.974,
+   "auc_core": 0.925
+  }
+ ],
+ "top_features": {
+  "renewal (in-dist)": {
+   "lag1_ac": 0.1031,
+   "mean": 0.0688,
+   "log_total": 0.0498,
+   "zero_frac": 0.038,
+   "integer_frac": 0.0344
+  },
+  "renewal (stress)": {
+   "lag1_ac": 0.1846,
+   "mean": 0.0439,
+   "variance": 0.0307,
+   "zero_frac": 0.0302,
+   "PE": 0.0217
+  },
+  "fpca+": {
+   "PE": 0.0553,
+   "zero_frac": 0.0548,
+   "entropy": 0.0344,
+   "log_total": 0.0336,
+   "excess_kurtosis": 0.0284
+  }
+ },
+ "memorization": {
+  "renewal (in-dist)": {
+   "nn_dist_real_holdout_median": 0.028622596196614024,
+   "nn_dist_synth_median": 0.027486308540834156,
+   "real_holdout_p5": 0.011964305814315075,
+   "synth_frac_below_real_p5": 0.0114,
+   "synth_exact_copies": 4
+  },
+  "renewal (stress)": {
+   "nn_dist_real_holdout_median": 0.028622596196614024,
+   "nn_dist_synth_median": 0.032882934871655174,
+   "real_holdout_p5": 0.011964305814315075,
+   "synth_frac_below_real_p5": 0.0084,
+   "synth_exact_copies": 8
+  },
+  "fpca+": {
+   "nn_dist_real_holdout_median": 0.028622596196614024,
+   "nn_dist_synth_median": 0.023550454814896246,
+   "real_holdout_p5": 0.011964305814315075,
+   "synth_frac_below_real_p5": 0.01887439945092656,
+   "synth_exact_copies": 0
+  }
+ },
+ "medians_by_stratum": {
+  "fpca+": {
+   "auc": 0.921,
+   "auc_core": 0.847,
+   "ks_pass_rate": 0.375
+  },
+  "null, real 2022-24": {
+   "auc": 0.825,
+   "auc_core": 0.756,
+   "ks_pass_rate": 0.5
+  },
+  "null, real B": {
+   "auc": 0.49,
+   "auc_core": 0.505,
+   "ks_pass_rate": 1.0
+  },
+  "renewal (in-dist)": {
+   "auc": 0.889,
+   "auc_core": 0.848,
+   "ks_pass_rate": 0.344
+  },
+  "renewal (stress)": {
+   "auc": 0.937,
+   "auc_core": 0.876,
+   "ks_pass_rate": 0.25
+  }
+ }
+}
